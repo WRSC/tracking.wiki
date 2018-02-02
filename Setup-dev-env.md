@@ -18,3 +18,16 @@ some post-installation had been configured in bootstrap.sh
 
 ## install rails
 `gem install rails`
+
+## install ruby on rails dependencies
+`bin/bundle install`
+
+## launch server locally
+rails s(server)
+
+## launch server in vagrant
+To avoid vm block the port, maybe you need to use public ip instead of localhost
+
+`rails s(server) -b 0.0.0.0`
+
+since 0.0.0.0 is a broadcast ip 
