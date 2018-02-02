@@ -31,3 +31,8 @@ To avoid vm block the port, maybe you need to use public ip instead of localhost
 `rails s(server) -b 0.0.0.0`
 
 since 0.0.0.0 is a broadcast ip 
+
+## check via web console
+
+visit localhost:3000
+or `curl localhost:3000`
