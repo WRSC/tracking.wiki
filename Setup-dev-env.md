@@ -1,5 +1,7 @@
-## Use vagrant to mananger dev env
+## Use vagrant to mananger dev env (This step is optional)
 
+You need install & configure vagrant before run the commands below
+ 
  `vagrant up #launch the vm`
 
  `vagrant ssh #connect to the vm via ssh, normally, your project code could be found under /vagrant/`
