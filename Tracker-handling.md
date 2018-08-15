@@ -1,8 +1,6 @@
-# Functioning of the script
-start sending/doing stuff after 40s
 
 # Debugging/working with serial
-Plug in USB to a computer, and connect to the card via serial with a baud rate of 115200:
+Plug in USB to a computer, and open a serial terminal with a baud rate of 115200 (you may need to be root):
 ```
 screen /dev/ttyACM0 115200
 ```
@@ -64,5 +62,10 @@ Full list can be found here: https://drive.google.com/file/d/1GlGeSi39gG068aLJSK
 - `at+cscriptstop` : stop current running script
 - `at+cscriptstart="autorun.lua"` run the script autorun.lua from the internal memory
 - `at+csq` give the strength of the 3G signal, the higher the better i.e:20 
+
+
+# The autorun.lua script
+Start sending/doing stuff and writing to screen after 40s
+
 
 
