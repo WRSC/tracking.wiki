@@ -1,5 +1,3 @@
-# STILL IN PROGRESS
-
 # Functioning of the script
 start sending/doing stuff after 40s
 
