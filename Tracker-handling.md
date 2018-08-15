@@ -19,11 +19,9 @@ First you have to find find the configuration of your specific operator: pdp con
 For giffgaff it is [here](https://community.giffgaff.com/t5/Settings-for-your-device/Internet-and-MMS-settings-APN-guide/ta-p/3489121#section6).
 
 
-For instance if you are in Aland:
-
-- Alcom: APN: internet / no password needed
-- Sonera: APN: internet / no password needed
+For instance:
 - Giffgaff: APN: `giffgaff.com` / username: `giffgaff`, password empty
+- Sonera: APN: internet / no password needed
 
 You first need to configure the pin code with `at+cpin=1234`
 
