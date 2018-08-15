@@ -23,25 +23,28 @@ For instance if you are in Aland:
 
 - Alcom: APN: internet / no password needed
 - Sonera: APN: internet / no password needed
-- Giffgaff: APN: giffgaff.com / no password needed
+- Giffgaff: APN: `giffgaff.com` / username: `giffgaff`, password empty
 
-Then start the card and enter your PIN code:
+You first need to configure the pin code with `at+cpin=1234`
 
-`at+cpin=1234` enter your PIN code, where 1234 is YOUR PIN code
+Then you received the ack of the SIM card correctly unlock.
 
+Configuration of the default socket 
+* `at+cgsockcon=1,"IP",[APN]`  [APN] is the APN name of your sim provider between " (the first 1 is an ID you refer later with `at+csocksetpn`)
+* `at+csockauth=1, 1, [username],[password]`  put the username and password from your sim provider between ""
+* `at+csocksetpn=1` => Set the active configuration for the socket. Use your configuration.
 
-Then configure the module with the correct PDP configuration (here with Sonera):
-```
-at+cgsockcont=1,"IP","internet"  # define your APN regarding to the PDP configuration you use for the profile 1
-at+csockauth=1,0                 # configure authentification for profile 1, 0 = no password needed
-at+csocksetpn=1                  # select the profile 1 (up to 16 profiles can be used)
-```
-
-For giffgaff it should look like:
+So for giffgaff it should be:
 ```
 at+cgsockcont=1,"IP","giffgaff.com"  
-at+csockauth=1,0                 
-at+csocksetpn=1                 
+at+csockauth=1,1,"giffgaff",""                 
+at+csocksetpn=1    
+```
+For Sonera it is:
+```
+at+cgsockcont=1,"IP","internet" 
+at+csockauth=1,0                 # configure authentification for profile 1, 0 = no password needed
+at+csocksetpn=1
 ```
 Now your card should be configured !
 
@@ -52,7 +55,6 @@ Now your card should be configured !
 NOTE: It can take some time for your first connection
 
 `at+csq` gives the strength of the 3G signal, the higher the better i.e:20
-
 
 
 
