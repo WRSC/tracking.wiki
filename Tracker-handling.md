@@ -67,5 +67,5 @@ Full list can be found here: https://drive.google.com/file/d/1GlGeSi39gG068aLJSK
 # The autorun.lua script
 Start sending/doing stuff and writing to screen after 40s
 
-
-
+# Complete documentation
+https://drive.google.com/drive/folders/19swokUe9NwOqRDq6rClPNIValFrF405r?usp=sharing
