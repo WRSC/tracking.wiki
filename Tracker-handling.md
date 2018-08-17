@@ -20,10 +20,10 @@ For giffgaff it is [here](https://community.giffgaff.com/t5/Settings-for-your-de
 
 
 For instance:
-- Giffgaff: APN: `giffgaff.com` / username: `giffgaff`, password empty
-- Sonera: APN: internet / no password needed
+- Giffgaff: APN: `giffgaff.com` / username: `giffgaff`, password empty / default PIN: 5555
+- Sonera: APN: internet / no password needed / default PIN: 1234
 
-You first need to configure the pin code with `at+cpin=1234`
+You first need to configure the pin code with `at+cpin=5555`
 
 Then you received the ack of the SIM card correctly unlock.
 
@@ -34,14 +34,16 @@ Configuration of the default socket
 
 So for giffgaff it should be:
 ```
+at+cpin=5555
 at+cgsockcont=1,"IP","giffgaff.com"  
 at+csockauth=1,1,"giffgaff",""                 
 at+csocksetpn=1    
 ```
 For Sonera it is:
 ```
+at+cpin=1234
 at+cgsockcont=1,"IP","internet" 
-at+csockauth=1,0                 # configure authentification for profile 1, 0 = no password needed
+at+csockauth=1,0                 # configure authentication for profile 1, 0 = no password needed
 at+csocksetpn=1
 ```
 Now your card should be configured !
