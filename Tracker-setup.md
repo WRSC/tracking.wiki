@@ -1,9 +1,15 @@
 
 # Debugging/working with serial
+Check the port of serial connection after plugging in the device.
+```
+dmesg | tail
+```
+
 Plug in USB to a computer, and open a serial terminal with a baud rate of 115200 (you may need to be root):
 ```
 screen /dev/ttyACM0 115200
 ```
+or on Mac it is `/dev/cu.usbmodernXXXX`
 
 # Copy new script to the board
 
@@ -15,17 +21,17 @@ Since it is called "autorun.lua" it will be run automatically at every boot of t
 
 # Configuration of the internet access
 
-First you have to find find the configuration of your specific operator: pdp configuration
+First you have to find the configuration of your specific operator: pdp configuration
 For giffgaff it is [here](https://community.giffgaff.com/t5/Settings-for-your-device/Internet-and-MMS-settings-APN-guide/ta-p/3489121#section6).
-
 
 For instance:
 - Giffgaff: APN: `giffgaff.com` / username: `giffgaff`, password empty / default PIN: 5555
 - Sonera: APN: internet / no password needed / default PIN: 1234
 
-You first need to configure the pin code with `at+cpin=5555`
-
+If the SIM card is locked, you may first need to unlock with pin code `at+cpin=5555`.
 Then you received the ack of the SIM card correctly unlock.
+Otherwise, the tracker will print `+CPIN: READY` on the start-up by default. 
+
 
 Configuration of the default socket 
 * `at+cgsockcon=1,"IP",[APN]`  [APN] is the APN name of your sim provider between " (the first 1 is an ID you refer later with `at+csocksetpn`)
@@ -34,7 +40,6 @@ Configuration of the default socket
 
 So for giffgaff it should be:
 ```
-at+cpin=5555
 at+cgsockcont=1,"IP","giffgaff.com"  
 at+csockauth=1,1,"giffgaff",""                 
 at+csocksetpn=1    
@@ -47,6 +52,7 @@ at+csockauth=1,0                 # configure authentication for profile 1, 0 = n
 at+csocksetpn=1
 ```
 Now your card should be configured !
+
 
 #### Test your internet connection:
 
@@ -67,7 +73,13 @@ Full list can be found here: https://drive.google.com/file/d/1GlGeSi39gG068aLJSK
 
 
 # The autorun.lua script
-Start sending/doing stuff and writing to screen after 40s
+The `autorun.lua` script configure the device and send real-time location via 3G network.
+- You may need to configure your own APN using the example shown before
+- Fill the token and tracker ID. The token for each tracker can be found on the tracking website when login as an admin user.
+- Change the IP address of the server around line 160 to your own.
+
+
+Start sending/doing stuff and writing to screen after 60s
 
 # Complete documentation
 https://drive.google.com/drive/folders/19swokUe9NwOqRDq6rClPNIValFrF405r?usp=sharing
